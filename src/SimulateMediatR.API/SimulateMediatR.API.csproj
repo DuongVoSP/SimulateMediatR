@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SimulateMediatR.Application\SimulateMediatR.Application.csproj" />
+    <ProjectReference Include="..\SimulateMediatR.Infrastructure\SimulateMediatR.Infrastructure.csproj" />
+    <ProjectReference Include="..\SimulateMediatR.Domain\SimulateMediatR.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

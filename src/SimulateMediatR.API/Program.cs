@@ -18,7 +18,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 // Add Infrastructure
-builder.Services.AddInfrastructure("Server=(localdb)\\mssqllocaldb;Database=TodoDb;Trusted_Connection=true;MultipleActiveResultSets=true;");
+builder.Services.AddInfrastructure("Server=(localdb)\\SQLExpress;Database=TodoDb;Trusted_Connection=true;MultipleActiveResultSets=true;");
 
 // Add custom MediatR-like pattern
 builder.Services.AddScoped<IMediator, Mediator>();

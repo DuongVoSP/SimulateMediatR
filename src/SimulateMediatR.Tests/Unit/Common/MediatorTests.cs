@@ -68,9 +68,9 @@ public class MediatorTests
     public async Task Send_WithIRequest_ShouldCallHandler()
     {
         // Arrange
-        var mockHandler = new Mock<IRequestHandler<DeleteTodoCommand, Unit>>();
+        var mockHandler = new Mock<IRequestHandler<DeleteTodoCommand, SimulateMediatR.Application.Common.Unit>>();
         mockHandler.Setup(x => x.Handle(It.IsAny<DeleteTodoCommand>(), It.IsAny<CancellationToken>()))
-                  .ReturnsAsync(Unit.Value);
+                  .ReturnsAsync(SimulateMediatR.Application.Common.Unit.Value);
 
         _services.AddScoped(_ => mockHandler.Object);
         var provider = _services.BuildServiceProvider();

@@ -34,7 +34,7 @@ public class DeleteTodoCommandHandlerTests
         var result = await _handler.Handle(command);
 
         // Assert
-        result.Should().Be(Unit.Value);
+        result.Should().Be(SimulateMediatR.Application.Common.Unit.Value);
         _mockRepository.Verify(x => x.DeleteAsync(1), Times.Once);
     }
 

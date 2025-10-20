@@ -7,6 +7,7 @@ using SimulateMediatR.Application.Todos.Commands;
 using SimulateMediatR.Application.Todos.Models;
 using SimulateMediatR.Application.Todos.Queries;
 using SimulateMediatR.Infrastructure.Data;
+using SimulateMediatR.Infrastructure.Repositories;
 using Xunit;
 
 namespace SimulateMediatR.Tests.Integration.Application;
@@ -26,17 +27,17 @@ public class MediatorIntegrationTests : IDisposable
             options.UseInMemoryDatabase("MediatorTestDb_" + Guid.NewGuid().ToString()));
 
         // Add Infrastructure
-        services.AddScoped<Domain.Interfaces.ITodoRepository, Infrastructure.Repositories.TodoRepository>();
+        services.AddScoped<Domain.Interfaces.ITodoRepository, TodoRepository>();
 
         // Add Mediator
         services.AddScoped<IMediator, Mediator>();
 
         // Add Handlers
-        services.AddScoped<IRequestHandler<GetAllTodosQuery, IEnumerable<TodoDto>>, Application.Todos.Queries.GetAllTodosQueryHandler>();
-        services.AddScoped<IRequestHandler<GetTodoByIdQuery, TodoDto?>, Application.Todos.Queries.GetTodoByIdQueryHandler>();
-        services.AddScoped<IRequestHandler<CreateTodoCommand, TodoDto>, Application.Todos.Commands.CreateTodoCommandHandler>();
-        services.AddScoped<IRequestHandler<UpdateTodoCommand, TodoDto>, Application.Todos.Commands.UpdateTodoCommandHandler>();
-        services.AddScoped<IRequestHandler<DeleteTodoCommand, Unit>, Application.Todos.Commands.DeleteTodoCommandHandler>();
+        services.AddScoped<IRequestHandler<GetAllTodosQuery, IEnumerable<TodoDto>>, GetAllTodosQueryHandler>();
+        services.AddScoped<IRequestHandler<GetTodoByIdQuery, TodoDto?>, GetTodoByIdQueryHandler>();
+        services.AddScoped<IRequestHandler<CreateTodoCommand, TodoDto>, CreateTodoCommandHandler>();
+        services.AddScoped<IRequestHandler<UpdateTodoCommand, TodoDto>, UpdateTodoCommandHandler>();
+        services.AddScoped<IRequestHandler<DeleteTodoCommand, SimulateMediatR.Application.Common.Unit>, DeleteTodoCommandHandler>();
 
         _serviceProvider = services.BuildServiceProvider();
         _mediator = _serviceProvider.GetRequiredService<IMediator>();

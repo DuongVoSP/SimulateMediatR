@@ -8,6 +8,7 @@ using SimulateMediatR.Application.Todos.Models;
 using SimulateMediatR.Infrastructure.Data;
 using SimulateMediatR.API;
 using Xunit;
+using Microsoft.VisualStudio.TestPlatform.TestHost;
 
 namespace SimulateMediatR.Tests.Integration.API;
 
@@ -54,7 +55,7 @@ public class TodosControllerTests : IClassFixture<WebApplicationFactory<Program>
         todos.Should().NotBeNull();
         todos!.Should().HaveCount(2); // From seeded data
         
-        var todo1 = todos.FirstOrDefault(t => t.Title == "Sample Todo 1");
+        var todo1 = todos?.FirstOrDefault(t => t.Title == "Sample Todo 1");
         todo1.Should().NotBeNull();
         todo1!.IsCompleted.Should().BeFalse();
     }

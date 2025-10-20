@@ -6,6 +6,8 @@ using SimulateMediatR.Domain.Entities;
 using SimulateMediatR.Infrastructure.Data;
 using SimulateMediatR.API;
 using Xunit;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.VisualStudio.TestPlatform.TestHost;
 
 namespace SimulateMediatR.Tests.Integration.Database;
 

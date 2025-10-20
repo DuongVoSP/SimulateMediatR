@@ -1,7 +1,7 @@
 using FluentAssertions;
 using SimulateMediatR.Application.Common;
 using Xunit;
-
+using Unit = SimulateMediatR.Application.Common.Unit;
 namespace SimulateMediatR.Tests.Unit.Common;
 
 public class UnitTests
@@ -10,8 +10,8 @@ public class UnitTests
     public void Unit_ShouldBeEquatable()
     {
         // Arrange
-        var unit1 = Unit.Value;
-        var unit2 = Unit.Value;
+        var unit1 = SimulateMediatR.Application.Common.Unit.Value;
+        var unit2 = SimulateMediatR.Application.Common.Unit.Value;
 
         // Act & Assert
         unit1.Equals(unit2).Should().BeTrue();
@@ -24,7 +24,7 @@ public class UnitTests
     public void Unit_Equals_WithNull_ShouldReturnFalse()
     {
         // Arrange
-        var unit = Unit.Value;
+        var unit = SimulateMediatR.Application.Common.Unit.Value;
 
         // Act
         var result = unit.Equals(null);
@@ -37,7 +37,7 @@ public class UnitTests
     public void Unit_Equals_WithDifferentType_ShouldReturnFalse()
     {
         // Arrange
-        var unit = Unit.Value;
+        var unit = SimulateMediatR.Application.Common.Unit.Value;
         var differentObject = new object();
 
         // Act
@@ -51,8 +51,8 @@ public class UnitTests
     public void Unit_GetHashCode_ShouldReturnConsistentValue()
     {
         // Arrange
-        var unit1 = Unit.Value;
-        var unit2 = Unit.Value;
+        var unit1 = SimulateMediatR.Application.Common.Unit.Value;
+        var unit2 = SimulateMediatR.Application.Common.Unit.Value;
 
         // Act
         var hash1 = unit1.GetHashCode();
@@ -67,7 +67,7 @@ public class UnitTests
     public void Unit_ToString_ShouldReturnExpectedString()
     {
         // Arrange
-        var unit = Unit.Value;
+        var unit = SimulateMediatR.Application.Common.Unit.Value;
 
         // Act
         var result = unit.ToString();
